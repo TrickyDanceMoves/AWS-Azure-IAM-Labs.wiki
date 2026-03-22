@@ -50,8 +50,7 @@ Step Notes:
 The CMD "Out-File -Filepath" specifies where the CSV file will be exported to.
 
 3. Import the Active Directory module
-Module allows Powershell to interact with AD cmdlets
-
+Module that allows Powershell to interact with AD systems
 
 
 4. Import the CSV file into PowerShell
