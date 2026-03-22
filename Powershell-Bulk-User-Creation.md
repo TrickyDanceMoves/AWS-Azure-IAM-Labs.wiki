@@ -1,3 +1,5 @@
+![Seahawks Banner](./assets/seahawks-banner.svg)
+
 Bulk User account Creation with PowerShell in AD (Active Directory)
 
 Mock organization: Seattle Seahawks
@@ -69,13 +71,14 @@ Import-Csv "C:\seahawks.csv" | ForEach-Object {
 ```
 Would create: gsmith | Geno Smith | Dept: Offense
 Would create: dkmetcalf | DK Metcalf | Dept: Offense
-
+```
 5. Run the actual script
 - Function allows Powershell to read the rows in the CSV's and operate with the data with the AD Module.
 
 Run the following script to create all 10 accounts. The script will print a green success message for each account created, or a red error message if something goes wrong.
 
-```powershell
+```
+powershell
 Import-Csv "C:\seahawks.csv" | ForEach-Object {
     try {
         # Create the local user account
