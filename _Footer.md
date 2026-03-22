@@ -1,1 +1,1 @@
-All lab documentation and guides for AWS/Azure cloud ecosystems.
+Documentation for hobby labs
