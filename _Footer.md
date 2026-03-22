@@ -1,1 +1,1 @@
-Documentation for hobby labs
+Friendly documentation for my hobby labs
