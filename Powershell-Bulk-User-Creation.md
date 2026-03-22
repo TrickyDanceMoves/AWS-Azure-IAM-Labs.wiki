@@ -41,11 +41,13 @@ Michael,Dickson,mdickson,P@ssw0rd123,SpecialTeams
 Step Notes:
 The CMD "Out-File -Filepath" specifies where the CSV file will be exported to.
 
-Run
+Check CSV in Powershell with
 Import-Csv "C:\seahawks.csv" | Format-Table
 ```
 You should see a formatted table of all 10 players in the terminal.
 
+Step Notes:
+The CMD "Out-File -Filepath" specifies where the CSV file will be exported to.
 
 3. Import the Active Directory module
 Module allows Powershell to interact with AD cmdlets
