@@ -3,11 +3,11 @@ Bulk User account Creation with PowerShell in AD (Active Directory)
 
 Mock organization: Seattle Seahawks
 
-By the end of this lab, you will be able to:
+Goals of this lab
 
 - Create a structured CSV file as a user data source
 - Write a PowerShell script to read and process CSV data
-- Use `net user` to create local Windows accounts programmatically
+- Use `net user` to create local Windows accounts via Powershell
 - Verify and clean up accounts after creation
 
 Step Breakdown
