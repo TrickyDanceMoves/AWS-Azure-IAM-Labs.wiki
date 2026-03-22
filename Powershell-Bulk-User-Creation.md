@@ -1,5 +1,4 @@
-[![Banner](https://raw.githubusercontent.com/TrickyDanceMoves/AWS-Azure-IAM-Labs/refs/heads/main/seahawks-banner_1.svg)](https://raw.githubusercontent.com/TrickyDanceMoves/assets/refs/heads/main/seahawks-banner.svg?token=GHSAT0AAAAAADYPGWYPZ7KRQGRYXJI64KUM2OAO4IQ)
-
+![banner](https://raw.githubusercontent.com/TrickyDanceMoves/assets/refs/heads/main/seahawks-banner.svg?token=GHSAT0AAAAAADYPGWYPZ7MR54CTEFP3HOBE2OAO6DQ)
 Bulk User account Creation with PowerShell in AD (Active Directory)
 
 Mock organization: Seattle Seahawks
