@@ -80,7 +80,8 @@ powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
     }
 }
 
-How it works
+How it works:
+
 The try block attempts to create each account. If successful, it also adds the user to the local Users group and prints a confirmation. The catch block intercepts any failures and prints the error to the console so you can see exactly what went wrong without the script stopping entirely.
 
 Tip: If you see a red error saying the account already exists, the account was created in a previous run. You can safely ignore it, or delete the account with net user [username] /delete and run the script again.
