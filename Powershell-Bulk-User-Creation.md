@@ -1,8 +1,9 @@
 PowerShell Bulk User Creation
 
-![alt](https://raw.githubusercontent.com/TrickyDanceMoves/assets/refs/heads/main/seahawks-banner.svg?token=GHSAT0AAAAAADYPGWYPZ7MR54CTEFP3HOBE2OAO6DQ)
+<img width="1280" height="400" alt="image" src="https://github.com/user-attachments/assets/f1ad3c82-b80b-415a-8b94-a2f9e0e0e7aa" />
 
 Bulk user account creation with PowerShell using local Windows accounts.
+
 Mock organization: Seattle Seahawks
 
 Goals of this lab
@@ -25,7 +26,7 @@ The script in Step 2 will generate this file automatically, so no manual file cr
 Step 2 — Generate the CSV with PowerShell
 Open PowerShell (64-bit) as Administrator and run the following command. This generates the CSV file and saves it to C:\seahawks.csv.
 
-powershell@"
+<code style="color : greenyellow">powershell@"
 FirstName,LastName,Username,Password,Department
 Geno,Smith,gsmith,P@ssw0rd123,Offense
 DK,Metcalf,dkmetcalf,P@ssw0rd123,Offense
@@ -37,11 +38,11 @@ Devon,Witherspoon,dwitherspoon,P@ssw0rd123,Defense
 Quandre,Diggs,qdiggs,P@ssw0rd123,Defense
 Jason,Myers,jmyers,P@ssw0rd123,SpecialTeams
 Michael,Dickson,mdickson,P@ssw0rd123,SpecialTeams
-"@ | Out-File -FilePath "C:\seahawks.csv" -Encoding UTF8
+"@ | Out-File -FilePath "C:\seahawks.csv" -Encoding UTF8</code>
 
 Verify the file was created correctly by running:
 
-powershellImport-Csv "C:\seahawks.csv" | Format-Table
+<code style="color : greenyellow">powershellImport-Csv "C:\seahawks.csv" | Format-Table</code>
 
 You should see a formatted table of all 10 players in the terminal.
 
@@ -55,13 +56,13 @@ Note: If this command returns an error, the RSAT (Remote Server Administration T
 Step 4 — Simulate the script before running it
 Before creating any accounts, do a dry run to verify the CSV is being read correctly and the data looks right. This avoids mistakes and is a good habit before running any script that modifies the system.
 
-powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
+<code style="color : greenyellow">powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
     Write-Host "Would create: $($_.Username) | $($_.FirstName) $($_.LastName) | Dept: $($_.Department)"
 }
 Expected output:
 Would create: gsmith | Geno Smith | Dept: Offense
 Would create: dkmetcalf | DK Metcalf | Dept: Offense
-Would create: tlockett | Tyler Lockett | Dept: Offense
+Would create: tlockett | Tyler Lockett | Dept: Offense</code>
 ...
 
 If all 10 rows appear correctly, proceed to Step 5.
@@ -69,7 +70,7 @@ If all 10 rows appear correctly, proceed to Step 5.
 Step 5 — Run the account creation script
 This script reads each row in the CSV and creates a local Windows account for each user. It prints a green success message for each account created, or a red error message if something goes wrong.
 
-powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
+<code style="color : greenyellow">powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
     try {
         net user $_.Username $_.Password /add /fullname:"$($_.FirstName) $($_.LastName)" /comment:$_.Department
         net localgroup Users $_.Username /add
@@ -78,7 +79,7 @@ powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
     catch {
         Write-Host "Failed: $($_.Username) - $_" -ForegroundColor Red
     }
-}
+}</code>
 
 How it works:
 
@@ -91,7 +92,7 @@ Step 6 — Verify the accounts were created
 After the script completes, confirm all accounts exist on the machine.
 List all local users:
 
-powershellnet user
+<code style="color : greenyellow">powershellnet user
 Inspect a specific account in detail:
 powershellnet user gsmith
 This shows the account's full name, comment (department), password settings, group memberships, and last login time.
@@ -103,7 +104,7 @@ powershellImport-Csv "C:\seahawks.csv" | ForEach-Object {
     } else {
         Write-Host "$($_.Username) - NOT FOUND" -ForegroundColor Red
     }
-}
+}</code>
 
 All 10 usernames should return green.
 
